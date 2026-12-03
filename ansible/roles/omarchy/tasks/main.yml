@@ -1,0 +1,18 @@
+---
+- name: Ensure .config/omarchy directory exists
+  ansible.builtin.file:
+    path: "{{ ansible_env.HOME }}/.config/omarchy"
+    state: directory
+    mode: "0755"
+  when: ansible_system == "Linux"
+
+- name: Symlink Omarchy shell config and plugins
+  ansible.builtin.file:
+    src: "{{ dotfiles_dir }}/config/omarchy/{{ item }}"
+    dest: "{{ ansible_env.HOME }}/.config/omarchy/{{ item }}"
+    state: link
+    force: true
+  loop:
+    - shell.json
+    - plugins
+  when: ansible_system == "Linux"

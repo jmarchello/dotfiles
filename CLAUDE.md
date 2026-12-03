@@ -18,7 +18,7 @@ cd ansible && ansible-playbook site.yml --ask-become-pass
 cd ansible && ansible-playbook site.yml --tags <role-name> --ask-become-pass
 ```
 
-Available role tags: shell, git, vim, bin, tmux, shell_tools, alacritty, sublime, sublime_merge, neovim, helix, starship, dev_tools, herdr
+Available role tags: shell, git, vim, bin, tmux, shell_tools, alacritty, sublime, sublime_merge, neovim, helix, starship, dev_tools, herdr, omarchy
 
 ## Architecture
 
@@ -45,6 +45,9 @@ Configuration for each tool lives in its own directory under `config/`:
 The `herdr` role copies these into `~/.config/herdr-app/`, `~/.local/share/herdr-sessions/` and `~/.claude/hooks/` instead of symlinking: herdr-app does not live-reload files edited through symlinks. After changing herdr files on the machine, run `make herdr-sync` to copy them back into the repo before committing. A new mod folder must be copied into `config/herdr-app/mods/` once; after that the sync picks it up.
 
 Not managed by the role: the Hyprland autostart line that runs `daemon.py`, and the hook entries in `~/.claude/settings.json`.
+
+### Omarchy
+`config/omarchy/` holds the Omarchy shell config (`shell.json`: bar layout, idle, plugins) and personal shell plugins (`plugins/jmarchello.*`). The `omarchy` role symlinks `shell.json` and the whole `plugins` directory into `~/.config/omarchy/`. Symlink the `plugins` directory itself, not each plugin: the shell's `inotifywait -r` watcher does not descend into symlinked subdirectories, so per-plugin symlinks lose hot reload. Changes made with `omarchy bar` write through the symlink into the repo. After first linking `plugins`, run `omarchy restart shell` so the watcher follows the new directory.
 
 ### Shell Configuration
 The `config/shell/` directory contains shared configuration:

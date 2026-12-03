@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "jmarchello.resources",
+  "name": "Resources",
+  "version": "1.0.0",
+  "author": "jmarchello",
+  "description": "CPU and memory usage in the bar",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Resources",
+    "description": "CPU and memory usage; click to open btop",
+    "category": "System",
+    "allowMultiple": false
+  }
+}

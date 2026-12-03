@@ -1,0 +1,4 @@
+{
+  "tooltip.cpu": "CPU %1%",
+  "tooltip.memory": "Memory %1% (%2 of %3 GiB)"
+}
