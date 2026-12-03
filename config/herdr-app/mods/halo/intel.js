@@ -181,18 +181,18 @@ export default class Intel {
           .children(rows.map((r) => this.row(c, r.pr, { ...(byAddress[r.address] ?? {}), address: r.address })))));
     }
     const all = this.prs();
-    const shown = all.filter((pr) => this.showMerged || pr.state !== "MERGED");
+    const shown = all.filter((pr) => this.showMerged || pr.state === "OPEN");
     const hidden = all.length - shown.length;
     const live = all.filter((pr) => pr.state === "OPEN").length;
     const badge = live > 0 ? div().px(5).font_family(HUD).text_size(8).text_color("#0b1118").bg(c.gold).child(String(live)) : null;
     return section(c, { id: "intel", title: "Intel // PRs", open: this.open, toggle, badge, extra: this.modeSwitch(c), grow, max: 280 }, (el) => el
       .child(v_flex().id("halo-intel").when(grow, (l) => l.flex_1().min_h(0)).overflow_y_scrollbar()
         .when(shown.length === 0, (l) => l.child(div().px(12).py(2).font_family(BODY).text_size(11).text_color(c.dim)
-          .child(this.error ? this.error : this.agent() ? (hidden ? "all merged" : "no PRs from this session") : "no agent in this tab")))
+          .child(this.error ? this.error : this.agent() ? (hidden ? "all merged or closed" : "no PRs from this session") : "no agent in this tab")))
         .children(shown.map((pr) => this.row(c, pr, null))))
       .when(hidden > 0 || this.showMerged, (l) => l.child(div().id("halo-intel-merged").flex_none().px(12).pt(4).font_family(HUD).text_size(8).text_color(c.dim).cursor_pointer()
         .hover((s) => s.text_color(c.gold))
         .on_click((_e, cx) => { this.showMerged = !this.showMerged; store("intel.merged", this.showMerged); cx.notify(); })
-        .child(this.showMerged ? "HIDE MERGED" : `+${hidden} MERGED`))));
+        .child(this.showMerged ? "HIDE MERGED/CLOSED" : `+${hidden} MERGED/CLOSED`))));
   }
 }
