@@ -6,3 +6,4 @@ config/helix/runtime
 config/herdr-app/mods/*/jsconfig.json
 config/herdr-app/mods/*/gpui-kit.d.ts
 __pycache__/
+config/herdr-app/mods/halo/sounds/done.mp3

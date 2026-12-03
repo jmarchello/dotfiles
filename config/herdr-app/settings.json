@@ -1,7 +1,9 @@
 {
   "zoom": 1.0,
   "sounds": {
-    "enabled": true
+    "enabled": true,
+    "blocked": "mods/halo/sounds/shield.mp3",
+    "done": "mods/halo/sounds/done.mp3"
   },
   "font_ligatures": false,
   "terminal_line_height": 1.0,
