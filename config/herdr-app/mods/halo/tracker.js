@@ -95,7 +95,7 @@ export default class Tracker {
       .on_click(() => run("agent.focus", { terminal: a.address }))
       .on_mouse_down("right", (_e, cx) => {
         cx.stop_propagation();
-        openOverlay({ mod: "menu", kind: "popup", width: 200, height: 260, props: { tab: "pane", target: { pane: a.pane, terminal: a.address } } });
+        this.tabMenu(a.tab, a.space, name, a.address);
       })
       .child(this.chevron(c, subs.length ? a.address : null, c[statusOf(worst).color]))
       .child(div().w(7).h(7).flex_none().bg(c[s.color]))
@@ -130,11 +130,16 @@ export default class Tracker {
         run("tab.select", { id: tab.id });
       })
       .on_mouse_down("middle", (_e, cx) => { cx.stop_propagation(); run("tab.close", { id: tab.id }); })
+      .on_mouse_down("right", (_e, cx) => { cx.stop_propagation(); this.tabMenu(tab.id, sp.id, title); })
       .child(this.chevron(c, null))
       .child(div().w(7).flex_none().text_color(c.dim).child(svg("mods/workspace-chrome/terminal.svg").size(9)))
       .child(v_flex().flex_1().min_w(0)
         .child(div().font_family(BODY).text_size(12).text_color(on ? c.foreground : c.muted).truncate().child(title))
         .when(Boolean(where), (el) => el.child(div().font_family(HUD).text_size(8).text_color(c.dim).truncate().child(`SHELL // ${where}`))));
+  }
+
+  tabMenu(id, space, name, terminal) {
+    openOverlay({ mod: "halo", kind: "popup", width: 240, height: 128, frame: "none", props: { role: "tabmenu", id, space, name, terminal } });
   }
 
   addTab(c, sp) {
