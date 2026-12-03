@@ -3,6 +3,7 @@ import { v_flex, h_flex } from "gpui-base";
 import { agents, terminals, focused, spaces, run, setAgentOrder, openOverlay } from "herdr";
 import { HUD, BODY, palette, label, statusOf, hash, stored, store, section } from "./hud.js";
 import Intel from "./intel.js";
+import Announcer from "./announcer.js";
 
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 
@@ -61,6 +62,7 @@ function radar(c, list) {
 export default class Tracker {
   init(_props, cx) {
     this.intel = new Intel(cx);
+    this.announcer = new Announcer(cx);
     this.squadOpen = stored("squad.open", true);
     this.waypointsOpen = stored("waypoints.open", true);
     this.hovered = null;
