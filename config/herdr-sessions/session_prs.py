@@ -9,7 +9,7 @@ import sys
 PROJECTS = os.path.expanduser("~/.claude/projects")
 SESSIONS = os.path.expanduser("~/.claude/sessions")
 PR_URL = re.compile(r"https://github\.com/([\w.-]+)/([\w.-]+)/pull/(\d+)")
-PR_CREATE = re.compile(r"(?:^|[;&|(]\s*)(?:\w+=\S*\s+)*(?:(?:timeout(?:\s+-\S+)*\s+\S+|env|command|nice(?:\s+-n\s*\S+)?|nohup|time)\s+(?:\w+=\S*\s+)*)*(?:gh|\"?\$\{?GH\}?\"?) pr create\b", re.M)
+PR_CREATE = re.compile(r"(?:^|[;&|({]\s*|\b(?:do|then|else)\s+)(?:\w+=\S*\s+)*(?:(?:timeout(?:\s+-\S+)*\s+\S+|env|command|nice(?:\s+-n\s*\S+)?|nohup|time)\s+(?:\w+=\S*\s+)*)*(?:gh|\"?\$\{?GH\}?\"?) pr create\b", re.M)
 CREATED_URL = re.compile(r"^https://github\.com/[\w.-]+/[\w.-]+/pull/\d+\s*$", re.M)
 
 
