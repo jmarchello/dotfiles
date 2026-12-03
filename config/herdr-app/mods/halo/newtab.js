@@ -16,7 +16,7 @@ export default class NewTab {
 
   open(choice) {
     closeOverlay(props().overlay);
-    const space = spaces().find((s) => s.active)?.id;
+    const space = props()?.space ?? spaces().find((s) => s.active)?.id;
     run("tab.new", choice.argv ? { space, argv: choice.argv } : { space });
   }
 

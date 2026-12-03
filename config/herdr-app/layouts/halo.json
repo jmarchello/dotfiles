@@ -26,20 +26,6 @@
       "padding": 0,
       "children": [
         {
-          "id": "hud-top",
-          "type": "block",
-          "size": {
-            "px": 54
-          },
-          "window_drag": true,
-          "content": {
-            "mod": "halo",
-            "props": {
-              "role": "top"
-            }
-          }
-        },
-        {
           "id": "body",
           "type": "row",
           "resizable": false,
@@ -58,37 +44,71 @@
               }
             },
             {
-              "id": "main",
-              "type": "block",
-              "content": {
-                "tab": "active",
-                "pane": {
-                  "gap": 10,
-                  "radius": 0,
-                  "background": "#00000000",
-                  "lone": true,
-                  "border": {
-                    "width": 1,
-                    "color": "#3fc8e440"
+              "id": "work",
+              "type": "column",
+              "resizable": false,
+              "children": [
+                {
+                  "id": "hud-top",
+                  "type": "block",
+                  "size": {
+                    "px": 44
                   },
-                  "focus": {
-                    "width": 1,
-                    "color": "#f0b443"
-                  },
-                  "header": {
-                    "content": {
-                      "mod": "halo",
-                      "props": {
-                        "role": "pane"
+                  "window_drag": true,
+                  "content": {
+                    "mod": "halo",
+                    "props": {
+                      "role": "top"
+                    }
+                  }
+                },
+                {
+                  "id": "main",
+                  "type": "block",
+                  "content": {
+                    "tab": "active",
+                    "pane": {
+                      "gap": 10,
+                      "radius": 0,
+                      "background": "#00000000",
+                      "lone": true,
+                      "border": {
+                        "width": 1,
+                        "color": "#3fc8e440"
+                      },
+                      "focus": {
+                        "width": 1,
+                        "color": "#f0b443"
+                      },
+                      "header": {
+                        "content": {
+                          "mod": "halo",
+                          "props": {
+                            "role": "pane"
+                          }
+                        },
+                        "height": 28,
+                        "position": "top",
+                        "reveal": "always"
                       }
-                    },
-                    "height": 28,
-                    "position": "top",
-                    "reveal": "always"
+                    }
+                  },
+                  "padding": 8
+                },
+                {
+                  "id": "hud-status",
+                  "type": "block",
+                  "size": {
+                    "px": 26
+                  },
+                  "content": {
+                    "mod": "halo",
+                    "props": {
+                      "role": "status"
+                    }
                   }
                 }
-              },
-              "padding": 8
+              ]
             }
           ],
           "padding": [
@@ -98,19 +118,6 @@
           "border": {
             "width": 2,
             "color": "#3fc8e4aa"
-          }
-        },
-        {
-          "id": "hud-status",
-          "type": "block",
-          "size": {
-            "px": 30
-          },
-          "content": {
-            "mod": "halo",
-            "props": {
-              "role": "status"
-            }
           }
         }
       ]
