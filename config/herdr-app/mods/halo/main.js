@@ -4,8 +4,9 @@ import Top from "./top.js";
 import Tracker from "./tracker.js";
 import Pane from "./pane.js";
 import Status from "./status.js";
+import NewTab from "./newtab.js";
 
-const ROLES = { top: Top, tracker: Tracker, pane: Pane, status: Status };
+const ROLES = { top: Top, tracker: Tracker, pane: Pane, status: Status, newtab: NewTab };
 
 export default class Halo extends View {
   init(p, cx) {

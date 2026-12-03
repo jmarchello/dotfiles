@@ -1,6 +1,6 @@
 import { div, svg } from "gpui-kit";
 import { h_flex } from "gpui-base";
-import { spaces, agents, run, window as win } from "herdr";
+import { spaces, agents, run, openOverlay, window as win } from "herdr";
 import { HUD, palette, label, own, tabTitle, chamfer, rims } from "./hud.js";
 
 const SEGMENTS = 12;
@@ -69,7 +69,7 @@ export default class Top {
         .child(own(div().id("halo-newtab").w(28).h(28).flex_none().flex().items_center().justify_center()
           .border_1().border_color(c.edge).text_color(c.dim).cursor_pointer()
           .hover((s) => s.text_color(c.gold).border_color(c.gold))
-          .on_click(() => run("tab.new"))
+          .on_click(() => openOverlay({ mod: "halo", kind: "popup", width: 220, height: 118, frame: "none", props: { role: "newtab" } }))
           .child(svg("mods/halo/plus.svg").size(12)))))
       .child(shield(c))
       .when(Boolean(win()?.buttons), (el) => el.child(windowButtons(c)))
